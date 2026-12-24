@@ -2,5 +2,11 @@
     "preset": "laravel",
     "exclude": [
         "vendor"
-    ]
+    ],
+    "rules": {
+        "not_operator_with_successor_space": false,
+        "concat_space": {
+            "spacing": "one"
+        }
+    }
 }

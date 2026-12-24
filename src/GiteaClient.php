@@ -42,6 +42,7 @@ class GiteaClient
                     'repositorio' => $repositorio,
                     'status' => $response->status(),
                 ]);
+
                 return null;
             }
 
@@ -49,7 +50,7 @@ class GiteaClient
         } catch (\Exception $e) {
             Log::error('Gitea: No se ha podido obtener el repositorio.', [
                 'repositorio' => $repositorio,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
 
@@ -66,6 +67,7 @@ class GiteaClient
                     'id' => $id,
                     'status' => $response->status(),
                 ]);
+
                 return null;
             }
 
@@ -73,7 +75,7 @@ class GiteaClient
         } catch (\Exception $e) {
             Log::error('Gitea: No se ha podido obtener el repositorio por id.', [
                 'id' => $id,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
 
@@ -95,6 +97,7 @@ class GiteaClient
                     'filepath' => $filepath,
                     'status' => $response->status(),
                 ]);
+
                 return null;
             }
 
@@ -105,6 +108,7 @@ class GiteaClient
                     'repo' => $repo,
                     'filepath' => $filepath,
                 ]);
+
                 return null;
             }
 
@@ -114,7 +118,7 @@ class GiteaClient
                 'owner' => $owner,
                 'repo' => $repo,
                 'filepath' => $filepath,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
 
@@ -144,7 +148,7 @@ class GiteaClient
             return $lastPage->json('0.sha');
         } catch (\Exception $e) {
             Log::error('Gitea: No se ha podido obtener el hash del primer commit.', [
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
 
@@ -157,12 +161,12 @@ class GiteaClient
             $response = self::http()
                 ->timeout(config('gitea.clone_timeout', 300))
                 ->post("repos/$repositorio/generate", [
-                'owner' => $username,
-                'name' => $destino,
-                'private' => true,
-                'git_content' => true,
-                'description' => $descripcion,
-            ]);
+                    'owner' => $username,
+                    'name' => $destino,
+                    'private' => true,
+                    'git_content' => true,
+                    'description' => $descripcion,
+                ]);
 
             if ($response->status() === 201) {
                 return self::datosRepositorio($response->json());
@@ -248,7 +252,7 @@ class GiteaClient
         while (count($repos) > 0) {
             if (count($repos) >= $prevCount) {
                 Log::error('Gitea: Borrado interrumpido, los repositorios no disminuyen.', [
-                    'count' => count($repos)
+                    'count' => count($repos),
                 ]);
                 break;
             }
@@ -279,7 +283,7 @@ class GiteaClient
         } catch (\Exception $e) {
             Log::error('Gitea: No se ha podido borrar el repositorio.', [
                 'id' => $id,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
     }
@@ -294,7 +298,7 @@ class GiteaClient
                 if (count($repos) >= $prevCount) {
                     Log::error('Gitea: Borrado de usuario interrumpido, los repositorios no disminuyen.', [
                         'username' => $username,
-                        'count' => count($repos)
+                        'count' => count($repos),
                     ]);
                     break;
                 }
@@ -317,12 +321,12 @@ class GiteaClient
             self::http()->delete('admin/users/' . rawurlencode($username));
 
             Log::info('Gitea: Usuario borrado.', [
-                'username' => $username
+                'username' => $username,
             ]);
         } catch (\Exception $e) {
             Log::error('Gitea: Error al borrar el usuario.', [
                 'username' => $username,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
     }
@@ -340,15 +344,17 @@ class GiteaClient
             ])->throw();
 
             Log::info('Gitea: Nuevo usuario creado.', [
-                'username' => $username
+                'username' => $username,
             ]);
+
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al crear un nuevo usuario.', [
                 'username' => $username,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -362,15 +368,17 @@ class GiteaClient
             ])->throw();
 
             Log::info('Gitea: Contraseña cambiada.', [
-                'username' => $username
+                'username' => $username,
             ]);
+
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al cambiar la contraseña.', [
                 'username' => $username,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -385,15 +393,17 @@ class GiteaClient
             ])->throw();
 
             Log::info('Gitea: Nombre actualizado.', [
-                'username' => $username
+                'username' => $username,
             ]);
+
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al actualizar el nombre.', [
                 'username' => $username,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -412,15 +422,17 @@ class GiteaClient
             ])->throw();
 
             Log::info('Gitea: Usuario bloqueado.', [
-                'username' => $username
+                'username' => $username,
             ]);
+
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al bloquear un usuario.', [
                 'username' => $username,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -439,15 +451,17 @@ class GiteaClient
             ])->throw();
 
             Log::info('Gitea: Usuario desbloqueado.', [
-                'username' => $username
+                'username' => $username,
             ]);
+
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al desbloquear un usuario.', [
                 'username' => $username,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -462,15 +476,17 @@ class GiteaClient
                 'username' => $username,
                 'repository' => $repositorio,
             ]);
+
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al bloquear/desbloquear un repositorio.', [
                 'username' => $username,
                 'repository' => $repositorio,
                 'archived' => $block,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -488,6 +504,7 @@ class GiteaClient
                     'branch' => $branch,
                     'status' => $response->status(),
                 ]);
+
                 return null;
             }
 
@@ -514,9 +531,10 @@ class GiteaClient
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al añadir colaborador.', [
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -531,15 +549,17 @@ class GiteaClient
                 'username' => $username,
                 'repository' => $repositorio,
             ]);
+
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al marcar/desmarcar un repositorio como plantilla.', [
                 'username' => $username,
                 'repository' => $repositorio,
                 'template' => $is_template,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -551,6 +571,7 @@ class GiteaClient
 
             if ($check->ok()) {
                 Log::info('Gitea: La organización ya existe.', ['username' => $name]);
+
                 return true;
             }
 
@@ -559,6 +580,7 @@ class GiteaClient
                     'username' => $name,
                     'status' => $check->status(),
                 ]);
+
                 return false;
             }
 
@@ -570,13 +592,15 @@ class GiteaClient
             ])->throw();
 
             Log::info('Gitea: Nueva organización creada.', ['username' => $name]);
+
             return true;
         } catch (\Exception $e) {
             Log::error('Gitea: Error al crear una nueva organización.', [
                 'username' => $name,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
+
         return false;
     }
 
@@ -590,7 +614,7 @@ class GiteaClient
                 if (count($repos) >= $prevCount) {
                     Log::error('Gitea: Borrado de organización interrumpido, los repositorios no disminuyen.', [
                         'organization' => $organization,
-                        'count' => count($repos)
+                        'count' => count($repos),
                     ]);
                     break;
                 }
@@ -610,7 +634,7 @@ class GiteaClient
         } catch (\Exception $e) {
             Log::error('Gitea: Error al borrar la organización.', [
                 'organization' => $organization,
-                'exception' => $e->getMessage()
+                'exception' => $e->getMessage(),
             ]);
         }
     }
